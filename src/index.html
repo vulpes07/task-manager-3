@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Manager</title>
+    <link rel="stylesheet" href="style.css?v=5">
+    <script type="module" src="js/script.js?v=9"></script>
+</head>
+<body>
+    <div class="box">
+        <h1>Meine Aufgaben</h1>
+
+        <p id="meldung" class="fehler"></p>
+
+        <form id="aufgabe-formular" class="formular">
+            <label for="title">Neue Aufgabe</label>
+            <input type="text" id="title" name="title" maxlength="255">
+
+            <label for="description">Beschreibung</label>
+            <textarea id="description" name="description" rows="3"></textarea>
+
+            <button type="submit">Aufgabe hinzufügen</button>
+            <button type="button" id="abbrechen" hidden>Abbrechen</button>
+        </form>
+
+        <div class="filter">
+            <input type="text" id="suche" placeholder="Aufgabe suchen ...">
+            <button type="button" class="btn filter-btn" data-filter="alle">Alle</button>
+            <button type="button" class="btn filter-btn" data-filter="offen">Nur offene</button>
+            <button type="button" class="btn filter-btn" data-filter="erledigt">Nur erledigte</button>
+        </div>
+
+        <div class="statistik">
+            <span>Alle: <strong id="stat-alle">0</strong></span>
+            <span>Offen: <strong id="stat-offen">0</strong></span>
+            <span>Erledigt: <strong id="stat-erledigt">0</strong></span>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Aufgabe</th>
+                    <th>Beschreibung</th>
+                    <th>Status</th>
+                    <th>Erstellt am</th>
+                    <th>Aktionen</th>
+                </tr>
+            </thead>
+            <tbody id="aufgaben-liste"></tbody>
+        </table>
+    </div>
+</body>
+</html>
